@@ -1,0 +1,12 @@
+{
+    "Auth": true,
+    "Accounts": true,
+    "Company": true,
+    "Jobs": true,
+    "Applications": true,
+    "Resume": true,
+    "Notifications": true,
+    "Payments": true,
+    "Analytics": true,
+    "Admin": true
+}
