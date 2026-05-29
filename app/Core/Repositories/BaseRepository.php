@@ -6,16 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 abstract class BaseRepository implements BaseRepositoryInterface
 {
-    public function __construct(
-        protected Model $model
-    ) {}
+    protected Model $model;
 
     public function all()
     {
-        return $this->model->latest()->get();
+        return $this->model->all();
     }
 
-    public function find(string $id)
+    public function find(int|string $id)
     {
         return $this->model->findOrFail($id);
     }
@@ -25,7 +23,7 @@ abstract class BaseRepository implements BaseRepositoryInterface
         return $this->model->create($data);
     }
 
-    public function update(string $id, array $data)
+    public function update(int|string $id, array $data)
     {
         $model = $this->find($id);
 
@@ -34,7 +32,7 @@ abstract class BaseRepository implements BaseRepositoryInterface
         return $model;
     }
 
-    public function delete(string $id)
+    public function delete(int|string $id)
     {
         return $this->find($id)->delete();
     }
